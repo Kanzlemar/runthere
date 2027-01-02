@@ -232,12 +232,12 @@ def _local(target: Path) -> tuple[str | None, os.stat_result | None]:
     except NotADirectoryError:
         raise _Conflict("a file is where its folder should be") from None
     except OSError as exc:
-        raise _Conflict(f"cannot read what is there: {exc.strerror}") from None
+        raise _Conflict(f"cannot read {exc.filename}: {exc.strerror}") from None
 
 
 def _place(wanted: _Wanted, destination: Path) -> str | None:
     """Set where the file goes. Returns why it is protected, or raises a conflict."""
-    literal = destination / wanted.path
+    # Restore original logic: check for conflicts, protected files, and existing local state
     parts = tuple(wanted.path.split("/"))
     target = Path(os.path.realpath(literal.parent)) / literal.name
     if not wanted.roots:  # --changed goes neither over nor through a link
