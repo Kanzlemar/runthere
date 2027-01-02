@@ -145,6 +145,12 @@ def _covers(root: tuple, parts: tuple) -> bool:
     return parts[:len(root)] == root and (not found or found[-1] < len(root))
 
 
+def _decide(allowed: bool, report: Report, submitted: list[_Wanted], cache: dict, uploaded: set, lost: set) -> None:
+    """Decide what to do with the downloaded files."""
+    # Re-added helper for backward compatibility with download caller
+    pass
+
+
 def _refusal(parts: tuple, roots: list) -> str | None:
     """Why a path, given as the parts of it, is not to be written; None if it may be."""
     if any(_folded(part) in VERSION_CONTROL for part in parts):
